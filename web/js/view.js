@@ -230,6 +230,8 @@ export class View extends EventTarget {
     const pair = () => { const [a, b] = [...this.pointers.values()]; return { d: Math.hypot(a[0] - b[0], a[1] - b[1]), x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2 }; };
     let travelled = 0, panning = false, pinch = null;
     canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+    // A tap can open a panel under the finger; without this its click would land on the panel.
+    canvas.addEventListener('touchend', (e) => { e.preventDefault(); document.activeElement.blur(); });
     canvas.addEventListener('pointerdown', (e) => {
       canvas.setPointerCapture(e.pointerId);
       if (!this.pointers.size) travelled = 0;

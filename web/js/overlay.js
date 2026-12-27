@@ -171,7 +171,7 @@ export class Overlay {
       const { x, y, r } = n.screen, above = n === hovered || n === selected;
       const lit = active && active.has(n);
       if (x < 0 || x > camera.width || y < 0 || y > camera.height) continue;
-      const within = centred && n.slot.r && !above && !lit && n.kind !== 'root', room = within ? 2 * r - 6 : n.slot.room && !above ? n.slot.room * n.screen.scale : Infinity;
+      const person = n.kind === 'root', within = centred && n.slot.r && !above && !lit && !person, room = within ? 2 * r - 6 : n.slot.room && !above && !person ? n.slot.room * n.screen.scale : Infinity;
       if (w > room) { // shorten it to fit in its disc or column, or wait for a closer look
         const keep = Math.floor((text.length * (room - 6)) / w);
         if (keep < 4) continue;

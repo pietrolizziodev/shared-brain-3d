@@ -199,8 +199,9 @@ export function createUI(first, view, { show }) {
     const found = searchNodes(nodes, text);
     hits = found.hits;
     cursor = 0;
+    // Chosen on click and not on press: the list closes, and the click would land on what lies below.
     results.replaceChildren(...hits.map((n, i) => {
-      const li = el('li', { id: 'hit-' + i, onpointerdown: (e) => { e.preventDefault(); choose(n); } }, dot(n), el('span', { textContent: n.label }), el('small', { textContent: `${whose(n)} · ${n.kind === 'note' ? n.folder || 'Note' : KINDS[n.kind].label}` }));
+      const li = el('li', { id: 'hit-' + i, onmousedown: (e) => e.preventDefault(), onclick: () => choose(n) }, dot(n), el('span', { textContent: n.label }), el('small', { textContent: `${whose(n)} · ${n.kind === 'note' ? n.folder || 'Note' : KINDS[n.kind].label}` }));
       li.setAttribute('role', 'option');
       return li;
     }));
