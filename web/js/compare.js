@@ -46,7 +46,7 @@ export function similarity(a, b) {
  */
 export function compare(one, two) {
   const [a, b] = [one, two].map(({ notes, home }) => notes.filter((n) => n.id !== home).map((n) => ({
-    id: n.id, title: n.title, plain: plain(n.title), words: importantWords(n.title),
+    id: n.id, title: n.title, plain: plain(n.title), words: saysSomething(n.title) ? importantWords(n.title) : [],
     names: [...new Set([n.title, ...(Array.isArray(n.aliases) ? n.aliases : [])].map(String).filter(saysSomething).map(plain))],
   })));
   const bridges = [], met = new Set();

@@ -42,8 +42,8 @@ function check(data) {
   if (data.missing !== undefined && !Array.isArray(data.missing)) fail('"missing" must be an array');
   const ids = new Set();
   data.notes.forEach((n, i) => {
-    if (!n || typeof n.id !== 'string' || !n.id) fail(`note ${i} has no "id"`);
-    if (typeof n.title !== 'string' || !n.title) fail(`note "${n.id}" has no "title"`);
+    if (!n || typeof n.id !== 'string' || !n.id) fail(`note ${i} needs an "id", as text in quotes`);
+    if (typeof n.title !== 'string' || !n.title) fail(`note "${n.id}" needs a "title", as text in quotes`);
     if (ids.has(n.id)) fail(`the id "${n.id}" is used twice`);
     ids.add(n.id);
   });
