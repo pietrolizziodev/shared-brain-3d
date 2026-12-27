@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<!-- Holds wherever the page is hosted: it may load its own files and contact nobody else. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#030304">
+<meta name="description" content="The notes of two colleagues in one 3D map, with bridges where they write about the same things.">
+<title>Shared Brain 3D</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<main id="stage">
+  <canvas aria-hidden="true"></canvas>
+  <canvas aria-label="3D map of two people's notes. Use the search field and the lists to reach a note with the keyboard."></canvas>
+</main>
+
+<header>
+  <div class="title"><h1 id="people">Shared Brain 3D</h1><p id="counts"></p></div>
+  <div id="lists" role="group" aria-label="Who knows what"></div>
+  <div class="search">
+    <input id="search" type="search" placeholder="Find a note" aria-label="Find a note" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list">
+    <kbd>/</kbd>
+    <ul id="results" role="listbox" aria-label="Search results" hidden></ul>
+  </div>
+  <button type="button" id="use-notes" class="main">Use your notes</button>
+</header>
+
+<div id="notice" hidden><p role="status"></p><button type="button" aria-label="Dismiss">×</button></div>
+
+<nav id="scenes" aria-label="Scenes"></nav>
+
+<footer>
+  <div class="caption"><h2 id="scene-name"></h2><p id="hint"></p></div>
+  <div class="tools">
+    <div id="legend" role="group" aria-label="Show or hide"></div>
+    <div class="controls">
+      <button type="button" id="save-image">Save image</button>
+      <label for="titles"><input type="checkbox" id="titles"><b></b><span><span class="with">with </span>titles</span></label>
+    </div>
+    <div class="controls">
+      <button type="button" id="show-legend" aria-expanded="false" aria-controls="legend">Legend</button>
+      <button type="button" id="pause">Pause</button>
+      <button type="button" id="center">Center</button>
+      <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+      <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+    </div>
+  </div>
+</footer>
+
+<aside id="panel" aria-label="Details" hidden>
+  <div class="head"><p id="panel-path"></p><button type="button" id="panel-close" aria-label="Close">×</button></div>
+  <h2 id="panel-title" aria-live="polite"></h2>
+  <div id="panel-body"></div>
+</aside>
+
+<dialog id="compare" aria-labelledby="compare-title">
+  <button type="button" class="close" aria-label="Close">×</button>
+  <h2 id="compare-title">Compare two people's notes</h2>
+  <p>Choose a folder of Markdown notes, or the share file a colleague gave you. This page reads them and sends nothing anywhere. Reload it and they are gone.</p>
+  <div class="person" data-who="0"></div>
+  <div class="person" data-who="1"></div>
+  <p class="problem" role="alert"></p>
+  <div class="actions"><button type="button" id="show-map" class="main" disabled>Show the map</button><button type="button" id="make-share" class="quiet">Create a share file</button></div>
+</dialog>
+
+<dialog id="share" aria-labelledby="share-title">
+  <button type="button" class="close" aria-label="Close">×</button>
+  <h2 id="share-title">Create a share file</h2>
+  <p>Give it to a colleague, who can then compare it with their own notes. It holds titles, folders, tags and links. It never holds the text of a note, web addresses or file paths.</p>
+  <button type="button" id="share-folder">Choose your folder</button>
+  <p class="problem" role="alert"></p>
+  <div id="share-content" hidden>
+    <label class="field">Your name <input id="share-name" type="text" autocomplete="off" maxlength="60"></label>
+    <fieldset><legend>Folders to include</legend><div id="share-folders"></div></fieldset>
+    <h3 id="share-count"></h3>
+    <div id="share-preview" tabindex="0" aria-label="Everything the file will contain"></div>
+    <div class="actions"><button type="button" id="share-save" class="main">Save share file</button></div>
+  </div>
+</dialog>
+
+<div id="error" role="alert" hidden><h2>The map could not open</h2><p></p></div>
+<noscript>Shared Brain 3D needs JavaScript.</noscript>
+</body>
+</html>
