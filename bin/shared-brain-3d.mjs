@@ -56,7 +56,7 @@ async function share() {
   const file = toShareFile(graph), { folders, titles, aliases, tags, links } = describe(file);
   const list = (name, items) => items.length && console.log(`\n${name}\n  ${items.join('\n  ')}`);
   console.log(`This is all the share file of ${file.name} will contain:`);
-  list(count(titles.length, 'title').replace(/^\d+ t/, (m) => m.toUpperCase()), titles);
+  list(`Titles: ${titles.length}`, titles);
   list('Other names of the same notes', aliases);
   list('Folders', folders.map(([f, n]) => `${f || '(no folder)'}  ${n}`));
   list('Tags', tags.length ? [tags.map((t) => '#' + t).join(' ')] : []);
