@@ -1,0 +1,9 @@
+# Made from your own notes: never commit them
+/notes/
+*.share.json
+/map.json
+
+node_modules/
+/test-results/
+/playwright-report/
+.DS_Store

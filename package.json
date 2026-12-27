@@ -1,0 +1,22 @@
+{
+  "name": "shared-brain-3d",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The notes of two colleagues in one 3D map, with bridges where they write about the same things.",
+  "author": "Pietro Lizzio",
+  "license": "MIT",
+  "type": "module",
+  "repository": { "type": "git", "url": "git+https://github.com/pietrolizziodev/shared-brain-3d.git" },
+  "bin": { "shared-brain-3d": "bin/shared-brain-3d.mjs" },
+  "exports": { ".": "./lib/index.mjs", "./package.json": "./package.json" },
+  "files": ["bin", "lib", "web", "docs/FORMAT.md", "THIRD_PARTY_NOTICES.md"],
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node bin/shared-brain-3d.mjs",
+    "demo": "node tools/build-demo.mjs",
+    "test": "npm run test:unit && npm run test:browser",
+    "test:unit": "node --test test/*.test.mjs",
+    "test:browser": "playwright test"
+  },
+  "devDependencies": { "@playwright/test": "1.66.1" }
+}
