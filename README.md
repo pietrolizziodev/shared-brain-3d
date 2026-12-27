@@ -133,7 +133,7 @@ How it works, what I chose and what I measured: [docs/DESIGN.md](docs/DESIGN.md)
 
 ## Author
 
-Pietro Lizzio, software developer. It grew out of [second-brain-3d](https://github.com/pietrolizziodev/second-brain-3d), the same map for one person. Questions or problems: [open an issue](https://github.com/pietrolizziodev/shared-brain-3d/issues).
+Pietro Lizzio, software developer: [LinkedIn](https://www.linkedin.com/in/pl-dev). It grew out of [second-brain-3d](https://github.com/pietrolizziodev/second-brain-3d), the same map for one person. Questions or problems: [open an issue](https://github.com/pietrolizziodev/shared-brain-3d/issues).
 
 Built with Claude Code.
 
