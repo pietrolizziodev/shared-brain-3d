@@ -152,6 +152,17 @@ test('pointing at a bridge shows why it exists, clicking opens it', async ({ pag
   await expect(title(page)).toHaveText(p.ends.join(' · '));
   await expect(page.locator('#panel-body')).toContainText(p.because);
   await expect(page.locator('#panel-body')).toContainText('The notes may be about different things.');
+  // Both titles are written on the map, whatever else is around.
+  for (const b of await page.evaluate(() => window.sharedBrain.pair.bridges.map((_, i) => i))) {
+    const missing = await page.evaluate((i) => {
+      const { view, pair } = window.sharedBrain, b = pair.bridges[i];
+      view.selectBridge(b);
+      view.camera.distance = view.camera.goalDistance;
+      view.paint();
+      return [b.a, b.b].filter((n) => !view.overlay.labelled.has(n)).map((n) => n.key);
+    }, b);
+    expect(missing).toEqual([]);
+  }
 });
 
 test('a tag both use shows the notes of both', async ({ page }) => {

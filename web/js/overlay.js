@@ -89,7 +89,7 @@ export class Overlay {
       } else { c.fillStyle = colorOf(n); dot(x, y, r); if (!n.slot.r) { c.fillStyle = '#fffaf0'; dot(x, y, r * 0.42); } }
       if (n === selected || n === hovered) { c.globalAlpha = 1; c.strokeStyle = '#fff'; c.lineWidth = n === selected ? 1.6 : 1; c.beginPath(); c.arc(x, y, r + 4, 0, TAU); c.stroke(); }
     }
-    if (titles) this.labels(shown, { active, selected, hovered, camera, reserved, scene });
+    if (titles) this.labels(shown, { active, selected, bridge, hovered, camera, reserved, scene });
     if (titles && (hoveredBridge || bridge)) this.reason(hoveredBridge || bridge, camera);
     c.globalAlpha = 1;
   }
@@ -149,13 +149,13 @@ export class Overlay {
   }
 
   /** Most important first; a label that would cover another one is left out. */
-  labels(shown, { active, selected, hovered, camera, reserved, scene }) {
+  labels(shown, { active, selected, bridge, hovered, camera, reserved, scene }) {
     const c = this.ctx, score = new Map(), { flat, centred, tilt = 0 } = scene.cam, cos = Math.cos(tilt), sin = Math.sin(tilt);
     for (const n of shown) {
       const lit = active && active.has(n);
       if (active && !lit && n !== hovered && n.tier !== 0) continue;
       if (!flat && !active && n.tier > 1 && n !== hovered && n.screen.r < 6) continue;
-      score.set(n, (n === hovered ? 1e6 : 0) + (n === selected ? 1e5 : 0) + (lit ? 1e4 : 0) + (n.kind === 'root' ? 2e6 : n.tier === 0 ? 1e3 : 0) + (this.labelled.has(n) ? 40 : 0) + n.degree * 4 + n.screen.scale * 20);
+      score.set(n, (n === hovered ? 1e6 : 0) + (n === selected ? 1e5 : 0) + (lit ? 1e4 : 0) + (n.kind === 'root' && !(selected || bridge) ? 2e6 : n.tier === 0 ? 1e3 : 0) + (this.labelled.has(n) ? 40 : 0) + n.degree * 4 + n.screen.scale * 20);
     }
     const edge = camera.width + 2 * Math.min(0, camera.shift[0]); // where an open panel begins
     const hits = (list, box) => list.some((b) => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1]);

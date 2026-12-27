@@ -34,7 +34,7 @@ const layers = {
 const spine = {
   id: 'spine', name: 'Spine',
   hint: 'A spine of light with four counter-rotating rings: tags, two rings of notes, and the notes not written yet.',
-  cam: { pit: -0.28, yaw: 0.4, ns: 2 },
+  cam: { pit: -0.28, yaw: 0.4, ns: 2, near: 1.1 },
   build({ nodes, S, P, put, R, rs, ga, QN }) {
     const RINGS = [[390, 430, 0.06], [130, 360, -0.08], [-130, 360, 0.08], [-390, 480, -0.06]]; // height, radius, spin
     const members = [[], [], [], []];
