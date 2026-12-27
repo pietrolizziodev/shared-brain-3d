@@ -155,7 +155,7 @@ export class Overlay {
       const lit = active && active.has(n);
       if (active && !lit && n !== hovered && n.tier !== 0) continue;
       if (!flat && !active && n.tier > 1 && n !== hovered && n.screen.r < 6) continue;
-      score.set(n, (n === hovered ? 1e6 : 0) + (n === selected ? 1e5 : 0) + (lit ? 1e4 : 0) + (n.kind === 'root' && !(selected || bridge) ? 2e6 : n.tier === 0 ? 1e3 : 0) + (this.labelled.has(n) ? 40 : 0) + n.degree * 4 + n.screen.scale * 20);
+      score.set(n, (n === hovered ? 1e6 : 0) + (n === selected ? 1e5 : 0) + (lit ? 1e4 : 0) + (n.kind === 'root' ? (selected || bridge ? 5e3 : 2e6) : n.tier === 0 ? 1e3 : 0) + (this.labelled.has(n) ? 40 : 0) + n.degree * 4 + n.screen.scale * 20);
     }
     const edge = camera.width + 2 * Math.min(0, camera.shift[0]); // where an open panel begins
     const hits = (list, box) => list.some((b) => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1]);
