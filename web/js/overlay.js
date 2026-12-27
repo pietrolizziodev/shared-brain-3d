@@ -133,7 +133,7 @@ export class Overlay {
     const c = this.ctx, [x, y] = b.curve(0.5), lines = [b.by === 'tag' ? b.a.label : b.a.label === b.b.label ? b.a.label : `${b.a.label} · ${b.b.label}`, b.because];
     c.globalAlpha = 1;
     c.font = '11px ' + this.font;
-    const half = Math.max(...lines.map((l) => c.measureText(l).width)) / 2 + 12, at = Math.max(half + 6, Math.min(camera.width - half - 6, x)), up = y > 70 ? y - 22 : y + 44;
+    const half = Math.max(...lines.map((l) => c.measureText(l).width)) / 2 + 12, at = Math.max(half + 6, Math.min(camera.width - half - 6, x)), up = y > 80 ? y - 34 : y + 44;
     c.fillStyle = 'rgba(12,12,14,.9)'; c.strokeStyle = COMMON; c.lineWidth = 1;
     c.beginPath(); c.roundRect(at - half, up - 26, half * 2, 40, 4); c.fill(); c.stroke();
     c.textAlign = 'center';
@@ -157,6 +157,7 @@ export class Overlay {
       if (!flat && !active && n.tier > 1 && n !== hovered && n.screen.r < 6) continue;
       score.set(n, (n === hovered ? 1e6 : 0) + (n === selected ? 1e5 : 0) + (lit ? 1e4 : 0) + (n.kind === 'root' ? 2e6 : n.tier === 0 ? 1e3 : 0) + (this.labelled.has(n) ? 40 : 0) + n.degree * 4 + n.screen.scale * 20);
     }
+    const edge = camera.width + 2 * Math.min(0, camera.shift[0]); // where an open panel begins
     const hits = (list, box) => list.some((b) => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1]);
     // Slanted titles are compared with each other in their own, turned frame.
     const placed = tilt ? [] : reserved.slice(), next = new Map();
@@ -170,7 +171,7 @@ export class Overlay {
       if (!w) this.widths.set(n, (w = c.measureText(text).width));
       const { x, y, r } = n.screen, above = n === hovered || n === selected;
       const lit = active && active.has(n);
-      if (x < 0 || x > camera.width || y < 0 || y > camera.height) continue;
+      if (x < 0 || x > edge || y < 0 || y > camera.height) continue;
       const person = n.kind === 'root', within = centred && n.slot.r && !above && !lit && !person, room = within ? 2 * r - 6 : n.slot.room && !above && !person ? n.slot.room * n.screen.scale : Infinity;
       if (w > room) { // shorten it to fit in its disc or column, or wait for a closer look
         const keep = Math.floor((text.length * (room - 6)) / w);
@@ -178,13 +179,13 @@ export class Overlay {
         text = text.slice(0, keep).trimEnd() + '…';
         w = c.measureText(text).width;
       }
-      const right = x + r + 6 + w < camera.width - 4;
+      const right = x + r + 6 + w < edge - 4;
       let left = within ? x - w / 2 : right || tilt ? x + r + 6 : x - r - 6 - w, line = y;
       const around = () => [left - 3, line - 8, left + w + 3, line + 8];
       if (n.slot.out) { // outwards: beside the node or above or below it, whichever is more outwards and free
         const [dx, dy] = n.slot.out, beside = [dx > 0 ? x + r + 6 : x - r - 6 - w, y], over = [x - w / 2, y - Math.sign(dy) * (r + 12)];
         const spots = Math.abs(dx) > 0.4 ? [beside, over] : [over, beside];
-        const inside = (spot) => spot[0] > 4 && spot[0] + w < camera.width - 4;
+        const inside = (spot) => spot[0] > 4 && spot[0] + w < edge - 4;
         const free = spots.find((spot) => { [left, line] = spot; return inside(spot) && !hits(placed, around()) && !hits(discs, around()); });
         if (!free && !above) continue;
         [left, line] = free || spots.find(inside) || spots[0];

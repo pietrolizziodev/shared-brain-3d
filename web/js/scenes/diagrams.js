@@ -156,7 +156,7 @@ function arrange(circles, W, H, gap) {
 
 const bubbles = {
   id: 'bubbles', name: 'Bubbles',
-  hint: 'Each folder is a bubble and each note a disc, larger the more it is linked. Come closer to read the titles, or pick a list above.',
+  hint: 'Each folder is a bubble and each note a disc, larger the more it is linked; the paler bubble holds the tags. Come closer to read the titles, or pick a list above.',
   cam: { flat: true, ns: 1.7, gain: 2.2, halo: 2.4, quiet: true, centred: true },
   bend({ world: a }, { world: b }) {
     const x = (b[0] - a[0]) * 0.12, y = (b[1] - a[1]) * 0.12; // a slight arc, to part links that run together
